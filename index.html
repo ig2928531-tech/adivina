@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adivina el número</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #c7f3f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .contenedor {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+        h1 {
+            color: #333;
+        }
+        input {
+            padding: 8px;
+            width: 80%;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #2fe6cd;
+            color: white;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #2fe6cd;
+        }
+        #reiniciar {
+            background: #f44336;
+        }
+        #reiniciar:hover {
+            background: #d32f2f;
+        }
+        #mensaje {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Adivina el número</h1>
+        <p>Escribe un número entre 1 y 100</p>
+        <input type="number" id="entrada" placeholder="Tu número">
+        <br>
+        <button onclick="comprobar()">Comprobar</button>
+        <button id="reiniciar" onclick="reiniciar()">Reiniciar</button>
+        <p id="mensaje"></p>
+    </div>
+
+    <script>
+        let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+
+        function comprobar() {
+            const intento = parseInt(document.getElementById("entrada").value);
+            const mensaje = document.getElementById("mensaje");
+
+            if (isNaN(intento)) {
+                mensaje.textContent = "Por favor escribe un número válido";
+                return;
+            }
+
+            if (intento < numeroSecreto) {
+                mensaje.textContent = "El número es mayor";
+            } else if (intento > numeroSecreto) {
+                mensaje.textContent = "El número es menor";
+            } else {
+                mensaje.textContent = "¡ADIVINASTE!";
+            }
+        }
+
+        function reiniciar() {
+            numeroSecreto = Math.floor(Math.random() * 100) + 1;
+            document.getElementById("mensaje").textContent = "Juego reiniciado. ¡Intenta de nuevo!";
+            document.getElementById("entrada").value = "";
+        }
+    </script>
+</body>
+</html>
